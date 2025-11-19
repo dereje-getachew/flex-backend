@@ -18,7 +18,7 @@ const PORT = process.env.PORT || 3001;
 // Middleware
 app.use(helmet());
 const allowedOrigins = [
-  'https://flex-living-dashboard-f9sqfdnpq-derejes-projects-748af4ba.vercel.app',
+  'https://flex-living-dashboard-rho.vercel.app',
 ];
 
 app.use(cors({
