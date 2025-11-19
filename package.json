@@ -4,7 +4,7 @@
   "description": "Backend API for Flex Living Reviews Dashboard",
   "main": "dist/app.js",
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only src/app.ts",
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
     "build": "tsc",
     "start": "node dist/app.js",
     "test": "jest"
