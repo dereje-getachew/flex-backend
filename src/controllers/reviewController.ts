@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import { ReviewService } from '../services/reviewService';
 import { reviewFiltersSchema, reviewStatusSchema } from '../utils/validation';
 import { formatReviewResponse } from '../utils/helpers';
+import { hostawayApi } from '../utils/apiClient'; // Add this import
 
 const reviewService = new ReviewService();
 
@@ -22,10 +23,10 @@ export const getHostawayReviews = async (req: Request, res: Response) => {
     const rawReviews = await reviewService.getReviewsFromHostaway();
     let normalizedReviews = reviewService.normalizeReviews(rawReviews);
 
-    // Apply filters if provided
+    // Apply filters if provided - FIXED: Use type assertion
     if (filters.listingName) {
       normalizedReviews = normalizedReviews.filter(review =>
-        review.listingName.toLowerCase().includes(filters.listingName.toLowerCase())
+        review.listingName.toLowerCase().includes(filters.listingName!.toLowerCase())
       );
     }
 
@@ -37,7 +38,7 @@ export const getHostawayReviews = async (req: Request, res: Response) => {
 
     if (filters.minRating) {
       normalizedReviews = normalizedReviews.filter(review =>
-        review.overallRating >= filters.minRating
+        review.overallRating >= filters.minRating!
       );
     }
 
@@ -48,12 +49,12 @@ export const getHostawayReviews = async (req: Request, res: Response) => {
     }
 
     res.json(formatReviewResponse(normalizedReviews));
-  } catch (error) {
+  } catch (error: unknown) { // FIXED: Specify error type
     console.error('Error in getHostawayReviews:', error);
     res.status(500).json({
       status: 'error',
       message: 'Failed to fetch reviews',
-      error: process.env.NODE_ENV === 'development' ? error.message : undefined
+      error: process.env.NODE_ENV === 'development' && error instanceof Error ? error.message : undefined
     });
   }
 };
@@ -75,8 +76,6 @@ export const updateReviewStatus = async (req: Request, res: Response) => {
     
     console.log(`Updating review ${reviewId} status to:`, isApproved);
     
-
-    
     res.json({
       status: 'success',
       message: `Review ${reviewId} ${isApproved ? 'approved' : 'rejected'}`,
@@ -86,7 +85,7 @@ export const updateReviewStatus = async (req: Request, res: Response) => {
         updatedAt: new Date().toISOString()
       }
     });
-  } catch (error) {
+  } catch (error: unknown) { // FIXED: Specify error type
     console.error('Error in updateReviewStatus:', error);
     res.status(500).json({
       status: 'error',
@@ -105,7 +104,7 @@ export const getDashboardStats = async (req: Request, res: Response) => {
       status: 'success',
       data: stats
     });
-  } catch (error) {
+  } catch (error: unknown) { // FIXED: Specify error type
     console.error('Error in getDashboardStats:', error);
     res.status(500).json({
       status: 'error',
@@ -113,8 +112,6 @@ export const getDashboardStats = async (req: Request, res: Response) => {
     });
   }
 };
-
-
 
 export const getApiStatus = async (req: Request, res: Response) => {
   try {
@@ -157,4 +154,3 @@ export const getApiStatus = async (req: Request, res: Response) => {
     });
   }
 };
-

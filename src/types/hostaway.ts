@@ -21,12 +21,7 @@ export interface NormalizedReview {
   status: string;
   overallRating: number;
   publicReview: string;
-  categories: {
-    cleanliness: number;
-    communication: number;
-    respect_house_rules: number;
-    [key: string]: number;
-  };
+  categories: Record<string, number>; // FIXED: Use Record instead of specific properties
   submittedAt: string;
   guestName: string;
   listingName: string;
