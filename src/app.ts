@@ -17,12 +17,21 @@ const PORT = process.env.PORT || 3001;
 
 // Middleware
 app.use(helmet());
-app.use(
-  cors({
-    origin: (_origin, cb) => cb(null, true),
-    credentials: true,
-  })
-);
+const allowedOrigins = [
+  'https://flex-living-dashboard-f9sqfdnpq-derejes-projects-748af4ba.vercel.app',
+];
+
+app.use(cors({
+  origin: function(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  credentials: true,
+}));
+
 
 
 
