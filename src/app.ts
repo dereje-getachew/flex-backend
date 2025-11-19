@@ -19,32 +19,10 @@ const PORT = process.env.PORT || 3001;
 app.use(helmet());
 app.use(
   cors({
-    origin: function (origin, callback) {
-      if (!origin) return callback(null, true);
-
-      const env = process.env.NODE_ENV || "development";
-
-      if (env === "development") {
-        const isLocal =
-          origin.includes("localhost") || origin.includes("127.0.0.1");
-
-        if (isLocal) return callback(null, true);
-      }
-
-      const allowed = (process.env.CORS_ORIGINS || "https://flex-living-dashboard-f9sqfdnpq-derejes-projects-748af4ba.vercel.app")
-        .split(",")
-        .map((d) => d.trim())
-        .filter(Boolean);
-
-      const isAllowed = allowed.some((domain) => origin.includes(domain));
-
-      if (isAllowed) return callback(null, true);
-
-      callback(new Error(`CORS blocked: ${origin}`));
-    },
-    credentials: true,
+    origin: "*",
   })
 );
+
 
 app.use(morgan(process.env.NODE_ENV === "production" ? "combined" : "dev"));
 app.use(express.json());
