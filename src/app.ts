@@ -31,7 +31,7 @@ app.use(
         if (isLocal) return callback(null, true);
       }
 
-      const allowed = (process.env.CORS_ORIGINS || "")
+      const allowed = (process.env.CORS_ORIGINS || "https://flex-living-dashboard-f9sqfdnpq-derejes-projects-748af4ba.vercel.app")
         .split(",")
         .map((d) => d.trim())
         .filter(Boolean);
